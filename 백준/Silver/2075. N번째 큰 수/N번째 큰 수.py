@@ -1,25 +1,22 @@
-#n받고 
-
-#음수다 그러면
-# 양수를 집어넣을 떄는 -붙이고 꺼낼 때도 -붙여서 
-# 음수를 집어넣을 때는 그냥 넣고 꺼낼때도 그냥 꺼내?
-
-
 
 
 import sys
+input = sys.stdin.readline
 import heapq
-input=sys.stdin.readline
 
-n=int(input())
+N=int(input())
 
 heap=[]
+for _ in range(N):
 
-for _ in range(n):
-    row=list(map(int,input().split()))
+    nums=list(map(int,input().split()))
 
-    for num in row:
+    for num in nums:
+
         heapq.heappush(heap,num)
-        if n<len(heap):
+
+        if N<len(heap):
             heapq.heappop(heap)
+
 print(heapq.heappop(heap))
+        
