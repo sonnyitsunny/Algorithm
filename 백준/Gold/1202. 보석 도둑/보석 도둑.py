@@ -1,35 +1,35 @@
+
+
 import sys
 input = sys.stdin.readline
 import heapq
 
-
-
-n,k=map(int,input().split())
-
-jewels=[]  #(무게, 가치)
+j=[]
 bags=[]
 
-for _ in range(n):
+N,K=map(int,input().split())
+for _ in range(N):
     m,v=map(int,input().split())
-    jewels.append((m,v))
+    j.append((m,v))
 
-for _ in range(k):
+
+for _ in range(K):
     bags.append(int(input()))
 
-
-
-jewels.sort()  
-bags.sort()
-
-pq=[]
-id=0
 total=0
+pq=[]
+idx=0
+bags.sort()
+j.sort()
 
 for bag in bags:
-    while id<n and jewels[id][0]<=bag:
-        heapq.heappush(pq,-jewels[id][1])
-        id+=1
 
+    while idx<N and j[idx][0]<=bag:
+        heapq.heappush(pq,-j[idx][1])
+
+        idx+=1
+
+    
     if pq:
         total+=-heapq.heappop(pq)
 print(total)
