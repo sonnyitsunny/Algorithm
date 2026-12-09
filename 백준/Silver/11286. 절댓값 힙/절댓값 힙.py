@@ -1,19 +1,23 @@
+
+
 import sys
+input = sys.stdin.readline
 import heapq
-input=sys.stdin.readline
 
-n=int(input())
-heap=[]
-for _ in range(n):
+N=int(input())
+nums=[]
+for _ in range(N):
+
     x=int(input())
-
-    if x!=0:
-        
-        heapq.heappush(heap,(abs(x),x))
-
-    else: 
-        if heap:
-            
-            print(heapq.heappop(heap)[1])
+    
+    if x>0:
+        heapq.heappush(nums,(x,x))
+    elif x<0:
+        heapq.heappush(nums,(-x,x))
+    else:
+        if nums:
+            print(heapq.heappop(nums)[1])
         else:
             print(0)
+
+
