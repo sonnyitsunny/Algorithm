@@ -1,28 +1,38 @@
-from collections import deque
+import sys
+input = sys.stdin.readline
 
 n=int(input())
-
-a,b=map(int,input().split())
-graph=[[] for _ in range(n+1)]
-
+s,e=map(int,input().split())
 m=int(input())
 
+visited=[False]*(n+1)
+graph=[[] for _ in range(n+1)]
+
 for _ in range(m):
-    x,y=map(int,input().split())
-    graph[x].append(y)
-    graph[y].append(x)
+    u,v=map(int,input().split())
+    graph[u].append(v)
+    graph[v].append(u)
 
-visited=[-1]*(n+1)
 
-q=deque()
-q.append(a)
-visited[a]=0
-while q:
-    now=q.popleft()
+answer=[]
 
-    for next in graph[now]:
-        if visited[next]==-1:
-            visited[next]=visited[now]+1
-            q.append(next)
+def dfs(now,x):
+    
+    visited[now]=True
 
-print(visited[b])
+    if now == e:
+        answer.append(x)
+        return
+
+    for nxt in graph[now]:
+        if not visited[nxt]:
+            
+            dfs(nxt,x+1)
+
+
+
+dfs(s,0)
+if visited[s] and visited[e]:
+    print(answer[0])
+else:
+    print(-1)
