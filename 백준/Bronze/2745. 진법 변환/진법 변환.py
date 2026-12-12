@@ -1,43 +1,21 @@
-hash={
-    'A':10,
-    'B':11,
-    'C':12,
-    'D':13,
-    'E':14,
-    'F':15,
-    'G':16,
-    'H':17,
-    'I':18,
-    'J':19,
-    'K':20,
-    'L':21,
-    'M':22,
-    'N':23,
-    'O':24,
-    'P':25,
-    'Q':26,
-    'R':27,
-    'S':28,
-    'T':29,
-    'U':30,
-    'V':31,
-    'W':32,
-    'X':33,
-    'Y':34,
-    'Z':35
-}
-N,B=input().split()
-B=int(B)
-length=len(N)
-result=0
-total=0
+import sys
+input = sys.stdin.readline
 
-for i in range(length):
-    num=N[i]
-    if num.isdigit():
-        total=int(num)*B**(length-1-i)
-        result+=total
+
+#print(ord("Z")-55) - 35
+
+arr=input().split()
+
+num=arr[0][::-1]
+t=int(arr[1])
+
+result=0
+
+for i in range(len(num)):
+    a=num[i]
+    if a.isalpha():
+        result+=(ord(a)-55)*(t**i)
     else:
-        total=hash[num]*B**(length-1-i)
-        result+=total
+        a=int(a)
+        result+=a*(t**i)
 print(result)
