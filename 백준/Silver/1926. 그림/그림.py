@@ -1,43 +1,55 @@
-
+import sys
+input = sys.stdin.readline
 from collections import deque
 
-n,m=map(int,input().split())
-visited=[[False]*m for _ in range(n)]
+N,M=map(int,input().split())
+
 graph=[]
-for _ in range(n):
+
+for _ in range(N):
     graph.append(list(map(int,input().split())))
+
+visited=[[0]*M for _ in range(N)]
+
+
+cnt=0
 
 dx=[-1,1,0,0]
 dy=[0,0,-1,1]
 
-#그림수
-cnt=0
-#그림 넓이 담을 리스트
-result=[0]
 
 def bfs(x,y):
+   
+    visited[x][y]=cnt
     q=deque()
     q.append((x,y))
-    visited[x][y] = True
-    total=1
+
     while q:
         x,y=q.popleft()
+
         for k in range(4):
-            n_x,n_y=x+dx[k],y+dy[k]
-            if 0<=n_x<n and 0<=n_y<m:
-                if graph[n_x][n_y]==1 and not visited[n_x][n_y]:
-                    total+=1
-                    visited[n_x][n_y]=True
-                    q.append((n_x,n_y))
+            nx=x+dx[k]
+            ny=y+dy[k]
+            if 0<=nx<N and 0<=ny<M:
+                if visited[nx][ny]==0 and graph[nx][ny]==1:
+                    visited[nx][ny]=cnt
+                    q.append((nx,ny))
 
-    return total
 
-for i in range(n):
-    for j in range(m):
-        if not visited[i][j] and graph[i][j] == 1 :
-            result.append(bfs(i,j))
+
+for i in range(N):
+    for j in range(M):
+        if graph[i][j]==1 and visited[i][j]==0:
             cnt+=1
-            
-result.sort(reverse=True)
+            bfs(i,j)
+
+
 print(cnt)
-print(result[0])
+
+ans=[0]*(cnt+1)
+for i in range(N):
+    for j in range(M):
+        if visited[i][j]!=0:
+            ans[visited[i][j]]+=1
+
+print(max(ans))
